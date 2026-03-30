@@ -1,0 +1,30 @@
+body {
+    font-family: Arial;
+    width: 320px;
+    padding: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#result {
+    margin-top: 10px;
+}
+
+#sources {
+    margin-top: 10px;
+    font-size: 13px;
+}
