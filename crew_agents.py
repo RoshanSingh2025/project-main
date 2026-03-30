@@ -6,11 +6,10 @@ load_dotenv()
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-# 🔥 SAFE LLM CALL (AUTO FALLBACK)
 def llm_call(prompt):
     try:
         response = client.chat.completions.create(
-            model="gpt-4o-mini",   # ✅ CHANGE MODEL HERE (WORKING MODEL)
+            model="gpt-4o-mini",  
             messages=[
                 {"role": "user", "content": prompt}
             ],
@@ -20,10 +19,10 @@ def llm_call(prompt):
 
     except Exception as e:
         print("LLM ERROR:", e)
-        return None  # IMPORTANT
+        return None 
 
 
-# 🔹 RESEARCHER AGENT
+
 def researcher_agent(claim, evidence):
     prompt = f"""
 You are a Research Analyst.
@@ -42,11 +41,11 @@ Give a strong argument SUPPORTING the claim with reasoning.
     if result:
         return result
 
-    # ✅ SMART FALLBACK
+   
     return f"Some sources suggest that '{claim}' may have supporting evidence, but it is not conclusive."
 
 
-# 🔹 OPPOSITION AGENT
+
 def opposition_agent(claim, evidence):
     prompt = f"""
 You are a Scientific Critic.
@@ -68,7 +67,7 @@ Give a strong argument AGAINST the claim.
     return f"Scientific consensus generally does not support that '{claim}' is definitively true."
 
 
-# 🔹 JUDGE AGENT
+
 def judge_agent(claim, support, opposition, google_results):
     prompt = f"""
 You are a fact-checking judge.
@@ -98,7 +97,7 @@ Return in clean readable format.
     if result:
         return result
 
-    # 🔥 ADVANCED FALLBACK LOGIC
+    
     support_len = len(support)
     oppose_len = len(opposition)
 
